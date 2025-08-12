@@ -1,0 +1,24 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger: none
+
+pool: FirstAgent
+
+steps:
+- task: TerraformInstaller@1
+  inputs:
+    terraformVersion: 'latest'
+- task: TerraformTask@5
+  inputs:
+    provider: 'azurerm'
+    command: 'init'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/FirstPipeline'
+    commandOptions: 'terraform init'
+    backendServiceArm: 'MyappRegis'
+    backendAzureRmOverrideSubscriptionID: '027bc23a-8a9d-41f9-b17f-65bf7ca72059'
+    backendAzureRmStorageAccountName: 'Alam_FirstStorageAccount'
+    backendAzureRmContainerName: 'Alam_FirstContainer'
+    backendAzureRmKey: 'terraform.tfstate'
